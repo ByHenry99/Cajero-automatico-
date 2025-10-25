@@ -4,6 +4,7 @@ import javax.swing.JOptionPane;
 
 public class Login extends javax.swing.JFrame {
     
+    private Inicio inicio;
     private Registro registro;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
 
@@ -35,6 +36,7 @@ public class Login extends javax.swing.JFrame {
         btnAyuda = new javax.swing.JButton();
         panelDecorativo = new javax.swing.JPanel();
         imagen = new javax.swing.JLabel();
+        temp = new javax.swing.JButton();
         panelDecorativo2 = new javax.swing.JPanel();
         imagen1 = new javax.swing.JLabel();
 
@@ -76,12 +78,12 @@ public class Login extends javax.swing.JFrame {
         lblTexto1.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblTexto1.setForeground(new java.awt.Color(255, 255, 255));
         lblTexto1.setText("Utiliza tu cuenta de");
-        jPanel1.add(lblTexto1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, -1, -1));
+        jPanel1.add(lblTexto1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, -1, -1));
 
         lblTexto2.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblTexto2.setForeground(new java.awt.Color(255, 255, 255));
         lblTexto2.setText("la empresa.");
-        jPanel1.add(lblTexto2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, -1, -1));
+        jPanel1.add(lblTexto2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 170, -1, -1));
 
         lblTexto4.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblTexto4.setForeground(new java.awt.Color(255, 255, 255));
@@ -136,6 +138,14 @@ public class Login extends javax.swing.JFrame {
         imagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/usuario.png"))); // NOI18N
         panelDecorativo.add(imagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 6, -1, -1));
 
+        temp.setText("Ver Inicio");
+        temp.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tempActionPerformed(evt);
+            }
+        });
+        panelDecorativo.add(temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 20, 130, 40));
+
         jPanel1.add(panelDecorativo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 600, 80));
 
         panelDecorativo2.setBackground(new java.awt.Color(102, 102, 102));
@@ -154,8 +164,8 @@ public class Login extends javax.swing.JFrame {
         jPanel1.add(panelDecorativo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 300, 600, -1));
 
         imagen1.setForeground(new java.awt.Color(255, 255, 255));
-        imagen1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/cajero-automatico (1).png"))); // NOI18N
-        jPanel1.add(imagen1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 220, -1, -1));
+        imagen1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/LogoProyecto70.png"))); // NOI18N
+        jPanel1.add(imagen1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 200, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -195,6 +205,12 @@ public class Login extends javax.swing.JFrame {
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
+
+    private void tempActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tempActionPerformed
+        inicio = new Inicio();
+        inicio.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_tempActionPerformed
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -236,6 +252,7 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JLabel lblUsuario1;
     private javax.swing.JPanel panelDecorativo;
     private javax.swing.JPanel panelDecorativo2;
+    private javax.swing.JButton temp;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
@@ -243,6 +260,12 @@ public class Login extends javax.swing.JFrame {
     public void setRegistro(Registro registro) {
         this.registro = registro;
     }
+
+    public void setInicio(Inicio inicio) {
+        this.inicio = inicio;
+    }
+    
+    
 
 
 }
