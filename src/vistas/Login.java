@@ -4,6 +4,7 @@ import javax.swing.JOptionPane;
 
 public class Login extends javax.swing.JFrame {
     
+    private Registro crearCuenta;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
 
 
@@ -13,6 +14,9 @@ public class Login extends javax.swing.JFrame {
         txtUsuario.requestFocus();
     }
 
+    public void setCrearCuenta(Registro crearCuenta) {
+        this.crearCuenta = crearCuenta;
+    }    
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -91,6 +95,11 @@ public class Login extends javax.swing.JFrame {
         btnCrearCuenta.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         btnCrearCuenta.setForeground(new java.awt.Color(255, 255, 255));
         btnCrearCuenta.setText("Crear cuenta");
+        btnCrearCuenta.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCrearCuentaActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnCrearCuenta, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 320, -1, -1));
 
         lblTexto3.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
@@ -119,26 +128,11 @@ public class Login extends javax.swing.JFrame {
         jPanel1.add(btnAyuda, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, -1, 30));
 
         panelDecorativo.setBackground(new java.awt.Color(102, 102, 102));
+        panelDecorativo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         imagen.setForeground(new java.awt.Color(255, 255, 255));
         imagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/usuario.png"))); // NOI18N
-
-        javax.swing.GroupLayout panelDecorativoLayout = new javax.swing.GroupLayout(panelDecorativo);
-        panelDecorativo.setLayout(panelDecorativoLayout);
-        panelDecorativoLayout.setHorizontalGroup(
-            panelDecorativoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelDecorativoLayout.createSequentialGroup()
-                .addGap(54, 54, 54)
-                .addComponent(imagen)
-                .addContainerGap(482, Short.MAX_VALUE))
-        );
-        panelDecorativoLayout.setVerticalGroup(
-            panelDecorativoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelDecorativoLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(imagen)
-                .addContainerGap(10, Short.MAX_VALUE))
-        );
+        panelDecorativo.add(imagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 6, -1, -1));
 
         jPanel1.add(panelDecorativo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 600, 80));
 
@@ -165,11 +159,17 @@ public class Login extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 594, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 594, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 368, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -183,6 +183,13 @@ public class Login extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Si no puedes iniciar sesion, recuerda crear una cuenta primero.");
         JOptionPane.showMessageDialog(this, "En caso de que tu error persista, escribenos tu inquietud al siguiente correo: calaveraflameante@gmail.com");
     }//GEN-LAST:event_btnAyudaActionPerformed
+
+    private void btnCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearCuentaActionPerformed
+        Registro crearCuenta = new Registro(this);
+
+        this.setVisible(false);
+        crearCuenta.setVisible(true);        
+    }//GEN-LAST:event_btnCrearCuentaActionPerformed
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -227,4 +234,6 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
+
+
 }
