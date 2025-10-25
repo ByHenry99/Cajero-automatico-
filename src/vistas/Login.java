@@ -4,7 +4,7 @@ import javax.swing.JOptionPane;
 
 public class Login extends javax.swing.JFrame {
     
-    private Registro crearCuenta;
+    private Registro registro;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
 
 
@@ -13,10 +13,6 @@ public class Login extends javax.swing.JFrame {
         this.setLocationRelativeTo(this);
         txtUsuario.requestFocus();
     }
-
-    public void setCrearCuenta(Registro crearCuenta) {
-        this.crearCuenta = crearCuenta;
-    }    
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -43,6 +39,7 @@ public class Login extends javax.swing.JFrame {
         imagen1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Inicio de sesion");
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
         jPanel1.setFocusable(false);
@@ -69,6 +66,11 @@ public class Login extends javax.swing.JFrame {
         btnIniciarSesion.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         btnIniciarSesion.setForeground(new java.awt.Color(255, 255, 255));
         btnIniciarSesion.setText("Iniciar sesion");
+        btnIniciarSesion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIniciarSesionActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnIniciarSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 320, -1, -1));
 
         lblTexto1.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
@@ -185,11 +187,14 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAyudaActionPerformed
 
     private void btnCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearCuentaActionPerformed
-        Registro crearCuenta = new Registro(this);
-
-        this.setVisible(false);
-        crearCuenta.setVisible(true);        
+        registro.setVisible(true);
+        registro.setLogin(this); //Le digo a la instancia registro de la clase Registro que setee siempre la misma ventana de Login
+        this.setVisible(false);     
     }//GEN-LAST:event_btnCrearCuentaActionPerformed
+
+    private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -234,6 +239,10 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
+
+    public void setRegistro(Registro registro) {
+        this.registro = registro;
+    }
 
 
 }

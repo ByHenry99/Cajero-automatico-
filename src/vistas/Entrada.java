@@ -1,30 +1,32 @@
 package vistas;
 
+import javax.swing.JOptionPane;
+
 public class Entrada extends javax.swing.JFrame {
     
-    private Login inicio;
+    private Login login;
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Entrada.class.getName());
 
     public Entrada() {
         initComponents();
         this.setLocationRelativeTo(this);
     }
-
-    public void setInicio(Login inicio) {
-        this.inicio = inicio;
-    }
     
-
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jRadioButton1 = new javax.swing.JRadioButton();
         jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         btnInicio = new javax.swing.JButton();
         Imagen = new javax.swing.JLabel();
 
+        jRadioButton1.setText("jRadioButton1");
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Proyecto cajero automatico");
 
         jPanel1.setBackground(new java.awt.Color(51, 51, 51));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -32,7 +34,7 @@ public class Entrada extends javax.swing.JFrame {
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("Proyecto Cajero Automatico");
-        jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 40, -1, -1));
+        jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 40, -1, -1));
 
         btnInicio.setBackground(new java.awt.Color(0, 0, 0));
         btnInicio.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
@@ -70,9 +72,13 @@ public class Entrada extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
-        inicio = new Login();
+        JOptionPane.showMessageDialog(this, "Gracias por elegir nuestro programa");
+        login = new Login();
+        Registro registro = new Registro();
+        login.setRegistro(registro);
+        registro.setLogin(login);
+        login.setVisible(true);
         this.setVisible(false);
-        inicio.setVisible(true);
     }//GEN-LAST:event_btnInicioActionPerformed
 
     /**
@@ -104,6 +110,11 @@ public class Entrada extends javax.swing.JFrame {
     private javax.swing.JLabel Imagen;
     private javax.swing.JButton btnInicio;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JRadioButton jRadioButton1;
     private javax.swing.JLabel lblTitulo;
     // End of variables declaration//GEN-END:variables
+
+    public void setLogin(Login login) {
+        this.login = login;
+    }
 }
