@@ -1,29 +1,74 @@
 package vistas;
 
 import java.awt.Color;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JToggleButton;
+import logica.Ingreso;
+import logica.Usuario;
 
 public class Inicio extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Inicio.class.getName());
-
+    private Usuario user; //Creo una instancia de la clase usuario que nos sirve para actualizar el saludo. Aun no funciona porque falta terminar el login
+    
+    private Formulario[] formularios = new Formulario[18];  /* Creo un arreglo de la clase
+    formulario que equivalen a las 18 ventanas unicas de los 18 botones
+    */
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Inicio.class.getName()); 
+    
+    Ingreso[] ingresadas = new Ingreso[0]; //Vector de la clase ingreso para guardar los datos ingresados
+    
     public Inicio() {
         initComponents();
         this.setLocationRelativeTo(this);
     }
-    
-    public void seleccionado(JToggleButton  source){
-        if (source.isSelected()) {
-            source.setBackground(Color.red);
-            source.setForeground(Color.WHITE);
-        }else{
-            source.setBackground(Color.LIGHT_GRAY);
-            source.setForeground(Color.BLACK);
+        
+    public void seleccionado(JButton source){
+         int indice = Integer.parseInt(source.getText()) - 1;
+         /*Esta linea agarra el numero del boton (el texto) y lo convierte en un entero (EL -1 es 
+         para usarlo en el arreglo; los arreglos siempre empiezan en 0)*/
+         
+
+        //Si la ventana para esa mesa no existe, la creamos
+        if (formularios[indice] == null) {
+            formularios[indice] = new Formulario(); //Aqui se crea
+            formularios[indice].setHome(this);
         }
+
+        if (formularios[indice].isVisible()) {
+            return;
+        }
+        
+        formularios[indice].setBotonMesa(source); 
+        
+        source.setBackground(Color.RED);
+        source.setForeground(Color.WHITE);
+        
+        // Se muestra el formulario correspondiente
+        formularios[indice].setVisible(true);
+        
+        this.setVisible(false);
+        //botonActual = source;
     }
     
-    public void mode(JToggleButton source){
+    public void insertar(Ingreso in){
+        Ingreso[] aux = new Ingreso[ingresadas.length+1];
+        
+        for (int i = 0; i < ingresadas.length; i++) {
+            aux[i] = ingresadas[i];
+        }
+        
+        ingresadas = aux;
+        
+        ingresadas[ingresadas.length-1] = in;
+    }
+    
+    public void actualizarSaludo(){
+        lblBIenvenido.setText("Bienvenido, " + user.getNombre());
+    }
+    
+    public void mode(JToggleButton source){ //Este metodo cambia entre modo claro y oscuro
         if (source.isSelected()) {
             jPanel1.setBackground(Color.BLACK);
             panelDecorativo.setBackground(Color.WHITE);
@@ -57,34 +102,35 @@ public class Inicio extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         lblBIenvenido = new javax.swing.JLabel();
-        mesa2 = new javax.swing.JToggleButton();
-        mesa1 = new javax.swing.JToggleButton();
-        mesa3 = new javax.swing.JToggleButton();
-        mesa4 = new javax.swing.JToggleButton();
-        mesa5 = new javax.swing.JToggleButton();
-        mesa6 = new javax.swing.JToggleButton();
-        mesa7 = new javax.swing.JToggleButton();
-        mesa8 = new javax.swing.JToggleButton();
         lblTitulo2 = new javax.swing.JLabel();
         lblLogo = new javax.swing.JLabel();
         panelDecorativo = new javax.swing.JPanel();
         btnIr = new javax.swing.JButton();
         lblDatos = new javax.swing.JLabel();
-        mesa9 = new javax.swing.JToggleButton();
-        mesa10 = new javax.swing.JToggleButton();
-        mesa11 = new javax.swing.JToggleButton();
-        mesa12 = new javax.swing.JToggleButton();
-        mesa13 = new javax.swing.JToggleButton();
-        mesa14 = new javax.swing.JToggleButton();
-        mesa15 = new javax.swing.JToggleButton();
-        mesa16 = new javax.swing.JToggleButton();
-        mesa17 = new javax.swing.JToggleButton();
-        mesa18 = new javax.swing.JToggleButton();
         lblTitulo = new javax.swing.JLabel();
         mode = new javax.swing.JToggleButton();
+        mesa1 = new javax.swing.JButton();
+        mesa2 = new javax.swing.JButton();
+        mesa3 = new javax.swing.JButton();
+        mesa4 = new javax.swing.JButton();
+        mesa5 = new javax.swing.JButton();
+        mesa6 = new javax.swing.JButton();
+        mesa7 = new javax.swing.JButton();
+        mesa8 = new javax.swing.JButton();
+        mesa9 = new javax.swing.JButton();
+        mesa10 = new javax.swing.JButton();
+        mesa11 = new javax.swing.JButton();
+        mesa12 = new javax.swing.JButton();
+        mesa13 = new javax.swing.JButton();
+        mesa14 = new javax.swing.JButton();
+        mesa15 = new javax.swing.JButton();
+        mesa16 = new javax.swing.JButton();
+        mesa17 = new javax.swing.JButton();
+        mesa18 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Mesas disponibles");
+        setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(255, 204, 102));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -94,14 +140,53 @@ public class Inicio extends javax.swing.JFrame {
         lblBIenvenido.setText("BIenvenido,");
         jPanel1.add(lblBIenvenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
-        mesa2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        mesa2.setText("2");
-        mesa2.addActionListener(new java.awt.event.ActionListener() {
+        lblTitulo2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        lblTitulo2.setText("MESAS TOTALES");
+        jPanel1.add(lblTitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 100, -1, -1));
+
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/LogoRedondo1.png"))); // NOI18N
+        jPanel1.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 10, -1, 50));
+
+        panelDecorativo.setBackground(new java.awt.Color(0, 0, 0));
+
+        javax.swing.GroupLayout panelDecorativoLayout = new javax.swing.GroupLayout(panelDecorativo);
+        panelDecorativo.setLayout(panelDecorativoLayout);
+        panelDecorativoLayout.setHorizontalGroup(
+            panelDecorativoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        panelDecorativoLayout.setVerticalGroup(
+            panelDecorativoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        jPanel1.add(panelDecorativo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 400, 50));
+
+        btnIr.setBackground(new java.awt.Color(0, 0, 0));
+        btnIr.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
+        btnIr.setForeground(new java.awt.Color(255, 255, 255));
+        btnIr.setText("IR");
+        btnIr.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel1.add(btnIr, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 40, 90, -1));
+
+        lblDatos.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        lblDatos.setText("Datos");
+        jPanel1.add(lblDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 10, -1, -1));
+
+        lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        lblTitulo.setText("Restaurante DJH");
+        jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 12, -1, 50));
+
+        mode.setBackground(new java.awt.Color(0, 0, 0));
+        mode.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        mode.setForeground(new java.awt.Color(255, 255, 255));
+        mode.setText("Dark");
+        mode.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                mesa2ActionPerformed(evt);
+                modeActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 100, 80));
+        jPanel1.add(mode, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 80, 70, -1));
 
         mesa1.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa1.setText("1");
@@ -111,6 +196,15 @@ public class Inicio extends javax.swing.JFrame {
             }
         });
         jPanel1.add(mesa1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 150, 100, 80));
+
+        mesa2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        mesa2.setText("2");
+        mesa2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mesa2ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(mesa2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 100, 80));
 
         mesa3.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa3.setText("3");
@@ -155,7 +249,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa7ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa7, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 290, 100, 80));
+        jPanel1.add(mesa7, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 280, 100, 80));
 
         mesa8.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa8.setText("8");
@@ -164,40 +258,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa8ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa8, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 290, 100, 80));
-
-        lblTitulo2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        lblTitulo2.setText("MESAS TOTALES");
-        jPanel1.add(lblTitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 100, -1, -1));
-
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/LogoRedondo1.png"))); // NOI18N
-        jPanel1.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 10, -1, 50));
-
-        panelDecorativo.setBackground(new java.awt.Color(0, 0, 0));
-
-        javax.swing.GroupLayout panelDecorativoLayout = new javax.swing.GroupLayout(panelDecorativo);
-        panelDecorativo.setLayout(panelDecorativoLayout);
-        panelDecorativoLayout.setHorizontalGroup(
-            panelDecorativoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        panelDecorativoLayout.setVerticalGroup(
-            panelDecorativoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 50, Short.MAX_VALUE)
-        );
-
-        jPanel1.add(panelDecorativo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 400, 50));
-
-        btnIr.setBackground(new java.awt.Color(0, 0, 0));
-        btnIr.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
-        btnIr.setForeground(new java.awt.Color(255, 255, 255));
-        btnIr.setText("IR");
-        btnIr.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jPanel1.add(btnIr, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 40, 90, -1));
-
-        lblDatos.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
-        lblDatos.setText("Datos");
-        jPanel1.add(lblDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 10, -1, -1));
+        jPanel1.add(mesa8, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 280, 100, 80));
 
         mesa9.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa9.setText("9");
@@ -206,7 +267,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa9ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa9, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 290, 100, 80));
+        jPanel1.add(mesa9, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 280, 100, 80));
 
         mesa10.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa10.setText("10");
@@ -215,7 +276,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa10ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa10, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 290, 100, 80));
+        jPanel1.add(mesa10, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 280, 100, 80));
 
         mesa11.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa11.setText("11");
@@ -224,7 +285,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa11ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa11, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 290, 100, 80));
+        jPanel1.add(mesa11, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 280, 100, 80));
 
         mesa12.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa12.setText("12");
@@ -233,7 +294,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa12ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa12, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 290, 100, 80));
+        jPanel1.add(mesa12, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 280, 100, 80));
 
         mesa13.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa13.setText("13");
@@ -242,7 +303,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa13ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa13, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 430, 100, 80));
+        jPanel1.add(mesa13, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 410, 100, 80));
 
         mesa14.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa14.setText("14");
@@ -251,7 +312,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa14ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa14, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 430, 100, 80));
+        jPanel1.add(mesa14, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 410, 100, 80));
 
         mesa15.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa15.setText("15");
@@ -260,7 +321,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa15ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa15, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 430, 100, 80));
+        jPanel1.add(mesa15, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 410, 100, 80));
 
         mesa16.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa16.setText("16");
@@ -269,7 +330,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa16ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa16, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 430, 100, 80));
+        jPanel1.add(mesa16, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 410, 100, 80));
 
         mesa17.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa17.setText("17");
@@ -278,7 +339,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa17ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa17, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 430, 100, 80));
+        jPanel1.add(mesa17, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 410, 100, 80));
 
         mesa18.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         mesa18.setText("18");
@@ -287,22 +348,7 @@ public class Inicio extends javax.swing.JFrame {
                 mesa18ActionPerformed(evt);
             }
         });
-        jPanel1.add(mesa18, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 430, 100, 80));
-
-        lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
-        lblTitulo.setText("Restaurante DJH");
-        jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 12, -1, 50));
-
-        mode.setBackground(new java.awt.Color(0, 0, 0));
-        mode.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        mode.setForeground(new java.awt.Color(255, 255, 255));
-        mode.setText("Dark");
-        mode.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                modeActionPerformed(evt);
-            }
-        });
-        jPanel1.add(mode, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 80, 70, -1));
+        jPanel1.add(mesa18, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 410, 100, 80));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -312,87 +358,87 @@ public class Inicio extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 565, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 543, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void mesa7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa7ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa7ActionPerformed
-
-    private void mesa1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa1ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa1ActionPerformed
-
-    private void mesa2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa2ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa2ActionPerformed
-
-    private void mesa3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa3ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa3ActionPerformed
-
-    private void mesa4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa4ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa4ActionPerformed
-
-    private void mesa5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa5ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa5ActionPerformed
-
-    private void mesa6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa6ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa6ActionPerformed
-
-    private void mesa8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa8ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa8ActionPerformed
-
-    private void mesa9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa9ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa9ActionPerformed
-
-    private void mesa10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa10ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa10ActionPerformed
-
-    private void mesa11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa11ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa11ActionPerformed
-
-    private void mesa12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa12ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa12ActionPerformed
-
-    private void mesa13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa13ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa13ActionPerformed
-
-    private void mesa14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa14ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa14ActionPerformed
-
-    private void mesa15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa15ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa15ActionPerformed
-
-    private void mesa16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa16ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa16ActionPerformed
-
-    private void mesa17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa17ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa17ActionPerformed
-
-    private void mesa18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa18ActionPerformed
-        seleccionado((JToggleButton) evt.getSource());
-    }//GEN-LAST:event_mesa18ActionPerformed
-
     private void modeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modeActionPerformed
         mode((JToggleButton) evt.getSource());
     }//GEN-LAST:event_modeActionPerformed
+
+    private void mesa6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa6ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa6ActionPerformed
+
+    private void mesa1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa1ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa1ActionPerformed
+
+    private void mesa2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa2ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa2ActionPerformed
+
+    private void mesa3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa3ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa3ActionPerformed
+
+    private void mesa4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa4ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa4ActionPerformed
+
+    private void mesa5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa5ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa5ActionPerformed
+
+    private void mesa7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa7ActionPerformed
+       seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa7ActionPerformed
+
+    private void mesa8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa8ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa8ActionPerformed
+
+    private void mesa9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa9ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa9ActionPerformed
+
+    private void mesa10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa10ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa10ActionPerformed
+
+    private void mesa11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa11ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa11ActionPerformed
+
+    private void mesa12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa12ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa12ActionPerformed
+
+    private void mesa13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa13ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa13ActionPerformed
+
+    private void mesa14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa14ActionPerformed
+       seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa14ActionPerformed
+
+    private void mesa15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa15ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa15ActionPerformed
+
+    private void mesa16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa16ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa16ActionPerformed
+
+    private void mesa17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa17ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa17ActionPerformed
+
+    private void mesa18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mesa18ActionPerformed
+        seleccionado((JButton) evt.getSource());
+    }//GEN-LAST:event_mesa18ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnIr;
@@ -402,25 +448,38 @@ public class Inicio extends javax.swing.JFrame {
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JLabel lblTitulo2;
-    private javax.swing.JToggleButton mesa1;
-    private javax.swing.JToggleButton mesa10;
-    private javax.swing.JToggleButton mesa11;
-    private javax.swing.JToggleButton mesa12;
-    private javax.swing.JToggleButton mesa13;
-    private javax.swing.JToggleButton mesa14;
-    private javax.swing.JToggleButton mesa15;
-    private javax.swing.JToggleButton mesa16;
-    private javax.swing.JToggleButton mesa17;
-    private javax.swing.JToggleButton mesa18;
-    private javax.swing.JToggleButton mesa2;
-    private javax.swing.JToggleButton mesa3;
-    private javax.swing.JToggleButton mesa4;
-    private javax.swing.JToggleButton mesa5;
-    private javax.swing.JToggleButton mesa6;
-    private javax.swing.JToggleButton mesa7;
-    private javax.swing.JToggleButton mesa8;
-    private javax.swing.JToggleButton mesa9;
+    private javax.swing.JButton mesa1;
+    private javax.swing.JButton mesa10;
+    private javax.swing.JButton mesa11;
+    private javax.swing.JButton mesa12;
+    private javax.swing.JButton mesa13;
+    private javax.swing.JButton mesa14;
+    private javax.swing.JButton mesa15;
+    private javax.swing.JButton mesa16;
+    private javax.swing.JButton mesa17;
+    private javax.swing.JButton mesa18;
+    private javax.swing.JButton mesa2;
+    private javax.swing.JButton mesa3;
+    private javax.swing.JButton mesa4;
+    private javax.swing.JButton mesa5;
+    private javax.swing.JButton mesa6;
+    private javax.swing.JButton mesa7;
+    private javax.swing.JButton mesa8;
+    private javax.swing.JButton mesa9;
     private javax.swing.JToggleButton mode;
     private javax.swing.JPanel panelDecorativo;
     // End of variables declaration//GEN-END:variables
+
+    public Usuario getUser() {
+        return user;
+    }
+
+    public void setUser(Usuario user) {
+        this.user = user;
+    }
+
+    public void setFormularios(Formulario[] formularios) {
+        this.formularios = formularios;
+    }
+
 }

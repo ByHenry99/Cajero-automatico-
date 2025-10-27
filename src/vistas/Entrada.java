@@ -27,6 +27,7 @@ public class Entrada extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Proyecto cajero automatico");
+        setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(51, 51, 51));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -34,7 +35,7 @@ public class Entrada extends javax.swing.JFrame {
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("Proyecto Cajero Automatico");
-        jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 40, -1, -1));
+        jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(102, 40, 330, -1));
 
         btnInicio.setBackground(new java.awt.Color(0, 0, 0));
         btnInicio.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
@@ -75,9 +76,6 @@ public class Entrada extends javax.swing.JFrame {
     private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
         JOptionPane.showMessageDialog(this, "Gracias por elegir nuestro programa");
         login = new Login();
-        Registro registro = new Registro();
-        login.setRegistro(registro);
-        registro.setLogin(login);
         login.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_btnInicioActionPerformed
