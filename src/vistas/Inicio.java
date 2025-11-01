@@ -9,7 +9,7 @@ import logica.Usuario;
 
 public class Inicio extends javax.swing.JFrame {
     
-    private Usuario user; //Creo una instancia de la clase usuario que nos sirve para actualizar el saludo. Aun no funciona porque falta terminar el login
+    private Datos datos;
     
     private Formulario[] formularios = new Formulario[18];  /* Creo un arreglo de la clase
     formulario que equivalen a las 18 ventanas unicas de los 18 botones
@@ -17,11 +17,17 @@ public class Inicio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Inicio.class.getName()); 
     
-    Ingreso[] ingresadas = new Ingreso[0]; //Vector de la clase ingreso para guardar los datos ingresados
-    
     public Inicio() {
         initComponents();
         this.setLocationRelativeTo(this);
+        datos = new Datos();
+        
+        if(Registro.usuarioActual == null){
+            return;
+        }else{
+            lblBienvenido.setText("Bienvenido, " + Registro.usuarioActual.getNombre());            
+        }
+        
     }
         
     public void seleccionado(JButton source){
@@ -48,31 +54,13 @@ public class Inicio extends javax.swing.JFrame {
         // Se muestra el formulario correspondiente
         formularios[indice].setVisible(true);
         
-        this.setVisible(false);
-        //botonActual = source;
-    }
-    
-    public void insertar(Ingreso in){
-        Ingreso[] aux = new Ingreso[ingresadas.length+1];
-        
-        for (int i = 0; i < ingresadas.length; i++) {
-            aux[i] = ingresadas[i];
-        }
-        
-        ingresadas = aux;
-        
-        ingresadas[ingresadas.length-1] = in;
-    }
-    
-    public void actualizarSaludo(){
-        lblBIenvenido.setText("Bienvenido, " + user.getNombre());
     }
     
     public void mode(JToggleButton source){ //Este metodo cambia entre modo claro y oscuro
         if (source.isSelected()) {
             jPanel1.setBackground(Color.BLACK);
             panelDecorativo.setBackground(Color.WHITE);
-            lblBIenvenido.setForeground(Color.BLACK);
+            lblBienvenido.setForeground(Color.BLACK);
             lblTitulo.setForeground(Color.WHITE);
             lblTitulo2.setForeground(Color.WHITE);
             lblDatos.setForeground(Color.white);
@@ -84,7 +72,7 @@ public class Inicio extends javax.swing.JFrame {
         }else{
             jPanel1.setBackground(new Color(255,204,102));
             panelDecorativo.setBackground(Color.BLACK);
-            lblBIenvenido.setForeground(Color.WHITE);
+            lblBienvenido.setForeground(Color.WHITE);
             lblTitulo.setForeground(Color.BLACK);
             lblTitulo2.setForeground(Color.BLACK);
             lblDatos.setForeground(Color.BLACK);
@@ -94,6 +82,10 @@ public class Inicio extends javax.swing.JFrame {
             mode.setForeground(Color.WHITE);
             mode.setText("Dark");
         }
+        
+        if (datos != null) {
+            datos.mode(source);
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -101,7 +93,7 @@ public class Inicio extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblBIenvenido = new javax.swing.JLabel();
+        lblBienvenido = new javax.swing.JLabel();
         lblTitulo2 = new javax.swing.JLabel();
         lblLogo = new javax.swing.JLabel();
         panelDecorativo = new javax.swing.JPanel();
@@ -135,10 +127,10 @@ public class Inicio extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 204, 102));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblBIenvenido.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
-        lblBIenvenido.setForeground(new java.awt.Color(255, 255, 255));
-        lblBIenvenido.setText("BIenvenido,");
-        jPanel1.add(lblBIenvenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+        lblBienvenido.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
+        lblBienvenido.setForeground(new java.awt.Color(255, 255, 255));
+        lblBienvenido.setText("BIenvenido,");
+        jPanel1.add(lblBienvenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
         lblTitulo2.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         lblTitulo2.setText("MESAS TOTALES");
@@ -166,7 +158,12 @@ public class Inicio extends javax.swing.JFrame {
         btnIr.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         btnIr.setForeground(new java.awt.Color(255, 255, 255));
         btnIr.setText("IR");
-        btnIr.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnIr.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnIr.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIrActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnIr, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 40, 90, -1));
 
         lblDatos.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -440,10 +437,17 @@ public class Inicio extends javax.swing.JFrame {
         seleccionado((JButton) evt.getSource());
     }//GEN-LAST:event_mesa18ActionPerformed
 
+    private void btnIrActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIrActionPerformed
+        datos.setVisible(true);
+        datos.setInicio(this);
+        this.setVisible(false);
+        datos.mode(mode); //Pasarle la referencia del mode a datos
+    }//GEN-LAST:event_btnIrActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnIr;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel lblBIenvenido;
+    private javax.swing.JLabel lblBienvenido;
     private javax.swing.JLabel lblDatos;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblTitulo;
@@ -470,16 +474,13 @@ public class Inicio extends javax.swing.JFrame {
     private javax.swing.JPanel panelDecorativo;
     // End of variables declaration//GEN-END:variables
 
-    public Usuario getUser() {
-        return user;
-    }
-
-    public void setUser(Usuario user) {
-        this.user = user;
-    }
-
     public void setFormularios(Formulario[] formularios) {
         this.formularios = formularios;
     }
 
+    public void setDatos(Datos datos) {
+        this.datos = datos;
+    }
+    
+    
 }

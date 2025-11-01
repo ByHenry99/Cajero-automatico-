@@ -1,14 +1,20 @@
 package vistas;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import logica.Ingreso;
 
 public class Formulario extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Formulario.class.getName());
     
+    Datos datos = new Datos();
     private JButton botonMesa;
+    
+    //En este array se guardaran todos los datos de los pedidos de comida/platillos
+    public static ArrayList<Ingreso> registroPlatillos= new ArrayList();
     
     private Inicio home;
     
@@ -128,6 +134,11 @@ public class Formulario extends javax.swing.JFrame {
         btnCobrar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnCobrar.setForeground(new java.awt.Color(255, 255, 255));
         btnCobrar.setText("Cobrar");
+        btnCobrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCobrarActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnCobrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 520, -1, -1));
 
         btnGuardar.setBackground(new java.awt.Color(0, 172, 49));
@@ -206,6 +217,28 @@ public class Formulario extends javax.swing.JFrame {
         this.setVisible(false);
     }//GEN-LAST:event_btnGuardarActionPerformed
 
+    private void btnCobrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCobrarActionPerformed
+        String numeroMesa = txtMesa.getText();
+        String responsableInicial = txtResponsableInicial.getText();
+        String responsableFinal = txtResponsableFinal.getText();
+        boolean estado = true;
+        String nombrePlatillo = txtNombrePlatillo.getText();
+        double precioUnitario = Double.parseDouble(txtPrecio.getText());
+        float cantidad = Float.parseFloat(txtCantidad.getText());
+        String metodoPago = cbxMetodoPago.getSelectedItem().toString();
+        double subtotal = Double.parseDouble(txtSubtotal.getText());
+        
+        registroPlatillos.add(new Ingreso(numeroMesa, responsableInicial, responsableFinal, estado, 
+        nombrePlatillo, precioUnitario, cantidad, metodoPago, subtotal));
+        datos.mostrar();
+        limpiar();
+        JOptionPane.showMessageDialog(this, "Pedido cobrado exitosamente");
+        this.setVisible(false);
+        botonMesa.setBackground(Color.LIGHT_GRAY);
+        botonMesa.setForeground(Color.BLACK);
+        
+    }//GEN-LAST:event_btnCobrarActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnCobrar;
@@ -243,6 +276,10 @@ public class Formulario extends javax.swing.JFrame {
 
     public void setBotonMesa(JButton botonMesa) {
         this.botonMesa = botonMesa;
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
     }
     
     

@@ -1,13 +1,13 @@
 package vistas;
 
 import javax.swing.JOptionPane;
+import logica.Usuario;
 
 public class Login extends javax.swing.JFrame {
-    
+
     private Inicio inicio;
     private Registro registro;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
-
 
     public Login() {
         initComponents();
@@ -58,6 +58,12 @@ public class Login extends javax.swing.JFrame {
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("Inicia sesión");
         jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 120, -1, -1));
+
+        txtUsuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtUsuarioActionPerformed(evt);
+            }
+        });
         jPanel1.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 120, 240, 30));
 
         lblUsuario1.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
@@ -201,11 +207,28 @@ public class Login extends javax.swing.JFrame {
     private void btnCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearCuentaActionPerformed
         registro.setVisible(true);
         registro.setLogin(this); //Le digo a la instancia registro de la clase Registro que setee siempre la misma ventana de Login
-        this.setVisible(false);     
+        this.setVisible(false);
     }//GEN-LAST:event_btnCrearCuentaActionPerformed
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
-        // TODO add your handling code here:
+        String usuarioIngresado = txtUsuario.getText();
+        String contraseñaIngresada = new String(txtPassword.getPassword());
+        
+        boolean encontrado = false;
+        for (Usuario i : Registro.registros) {
+            if (i.getUsuario().equals(usuarioIngresado) && i.getPassword().equals(contraseñaIngresada)) {
+                JOptionPane.showMessageDialog(this, "Bienvenido, " + i.getNombre());
+                Registro.usuarioActual = i;
+                inicio = new Inicio();
+                inicio.setVisible(true);
+                this.setVisible(false);
+                encontrado = true;
+                break;
+            }
+        }
+        if (!encontrado) {
+            JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrecta");
+        }
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     private void tempActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tempActionPerformed
@@ -213,6 +236,10 @@ public class Login extends javax.swing.JFrame {
         inicio.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_tempActionPerformed
+
+    private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
+
+    }//GEN-LAST:event_txtUsuarioActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -245,8 +272,5 @@ public class Login extends javax.swing.JFrame {
     public void setInicio(Inicio inicio) {
         this.inicio = inicio;
     }
-    
-    
-
 
 }
