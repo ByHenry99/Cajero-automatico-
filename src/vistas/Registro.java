@@ -8,15 +8,14 @@ import logica.Usuario;
 
 public class Registro extends javax.swing.JFrame {
 
-    private Login login; //Renombre la instancia "inicio" por login
+    private Login login;
     public static ArrayList<Usuario> registros = new ArrayList<>();
     public static Usuario usuarioActual;
-    
+
     public Registro() {
         initComponents();
         this.setLocationRelativeTo(this);
     }
-
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -176,7 +175,25 @@ public class Registro extends javax.swing.JFrame {
         String telefono = txtTelefono.getText();
         String password = new String(txtPassword.getPassword());
         String password1 = new String(txtPassword1.getPassword());
-        if (password.equals(password1)) {
+        boolean permiso = true;
+
+        if (       txtNombre.getText().isBlank()
+                || txtDocumento.getText().isBlank()
+                || txtUsuario.getText().isBlank()
+                || txtTelefono.getText().isBlank()
+                || txtPassword.getPassword().toString().isBlank()
+                || txtPassword1.getPassword().toString().isBlank()) {
+            
+            permiso = false;
+            JOptionPane.showMessageDialog(this, "Faltan campos por llenar");
+
+        }
+        
+        if(!password.equals(password1) && permiso){
+            JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden");
+        }
+
+        if (password.equals(password1) && permiso) {
             registros.add(new Usuario(nombre, documento, usuario, telefono, password));
             JOptionPane.showMessageDialog(this, "Registro exitoso");
 
@@ -190,9 +207,11 @@ public class Registro extends javax.swing.JFrame {
             login.setVisible(true);
             login.setRegistro(this); //Instancia login, setee esta ventana de la clase registro para que la abra siempre
             this.setVisible(false);
-        } else {
-            JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden");
+            
         }
+        
+        
+        
 
 
     }//GEN-LAST:event_btnRegistrarActionPerformed
