@@ -10,6 +10,10 @@ import logica.Usuario;
 public class Inicio extends javax.swing.JFrame {
     
     private Datos datos;
+    private Login login;
+    
+    static String precioEstatico; //LInea de prueba. Posiblemente sea modificada mas adelante
+    static int numeroMesaEstatico;
     
     private Formulario[] formularios = new Formulario[18];  /* Creo un arreglo de la clase
     formulario que equivalen a las 18 ventanas unicas de los 18 botones
@@ -21,13 +25,6 @@ public class Inicio extends javax.swing.JFrame {
         initComponents();
         this.setLocationRelativeTo(this);
         datos = new Datos();
-        
-        if(Registro.usuarioActual == null){
-            return;
-        }else{
-            lblBienvenido.setText("Bienvenido, " + Registro.usuarioActual.getNombre());            
-        }
-        
     }
         
     public void seleccionado(JButton source){
@@ -35,7 +32,8 @@ public class Inicio extends javax.swing.JFrame {
          /*Esta linea agarra el numero del boton (el texto) y lo convierte en un entero (EL -1 es 
          para usarlo en el arreglo; los arreglos siempre empiezan en 0)*/
          
-
+         numeroMesaEstatico = indice; //Esto es para agarrar el numero de la messa y mostrarlo en Cobro
+         
         //Si la ventana para esa mesa no existe, la creamos
         if (formularios[indice] == null) {
             formularios[indice] = new Formulario(); //Aqui se crea
@@ -46,7 +44,7 @@ public class Inicio extends javax.swing.JFrame {
             return;
         }
         
-        formularios[indice].setBotonMesa(source); 
+        formularios[indice].setBotonMesa(source);
         
         source.setBackground(Color.RED);
         source.setForeground(Color.WHITE);
@@ -119,10 +117,20 @@ public class Inicio extends javax.swing.JFrame {
         mesa16 = new javax.swing.JButton();
         mesa17 = new javax.swing.JButton();
         mesa18 = new javax.swing.JButton();
+        btnAñadirPlatillo = new javax.swing.JButton();
+        btnFinalizarSesion = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Mesas disponibles");
         setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
         jPanel1.setBackground(new java.awt.Color(255, 204, 102));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -347,6 +355,28 @@ public class Inicio extends javax.swing.JFrame {
         });
         jPanel1.add(mesa18, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 410, 100, 80));
 
+        btnAñadirPlatillo.setBackground(new java.awt.Color(0, 0, 0));
+        btnAñadirPlatillo.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        btnAñadirPlatillo.setForeground(new java.awt.Color(255, 255, 255));
+        btnAñadirPlatillo.setText("Añadir Platillo");
+        btnAñadirPlatillo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAñadirPlatilloActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnAñadirPlatillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 70, -1, 30));
+
+        btnFinalizarSesion.setBackground(new java.awt.Color(0, 0, 0));
+        btnFinalizarSesion.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        btnFinalizarSesion.setForeground(new java.awt.Color(255, 255, 255));
+        btnFinalizarSesion.setText("Finalizar sesion");
+        btnFinalizarSesion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFinalizarSesionActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnFinalizarSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, -1, 30));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -444,7 +474,54 @@ public class Inicio extends javax.swing.JFrame {
         datos.mode(mode); //Pasarle la referencia del mode a datos
     }//GEN-LAST:event_btnIrActionPerformed
 
+    private void btnAñadirPlatilloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirPlatilloActionPerformed
+        String nombrePlatillo = JOptionPane.showInputDialog(this, "Ingrese el nombre del platillo", "Añadir platillo", JOptionPane.INFORMATION_MESSAGE);
+
+        if (nombrePlatillo == null || nombrePlatillo.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Debes ingresar un nombre valido");
+            return;
+        }else{
+            Formulario.modeloNombre.addElement(nombrePlatillo);
+            
+        }
+        
+        String precioString = JOptionPane.showInputDialog(this, "Ingrese el valor del platillo", "Precio del platillo", JOptionPane.INFORMATION_MESSAGE);
+        
+        if (precioString == null || precioString.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Debes ingresar una cantidad valida");
+        }else{
+            precioEstatico = precioString;
+            JOptionPane.showMessageDialog(this, "Platillo agregado con exito");
+            
+        }
+    }//GEN-LAST:event_btnAñadirPlatilloActionPerformed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+
+        if(Registro.usuarioActual == null){
+            JOptionPane.showMessageDialog(this, "Por favor inicia sesion para que el programa funcione correctamente");
+            return;
+        }
+        
+    }//GEN-LAST:event_formWindowOpened
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        lblBienvenido.setText("Bienvenido, " + Registro.usuarioActual.getNombre());  //
+    }//GEN-LAST:event_formWindowActivated
+
+    private void btnFinalizarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFinalizarSesionActionPerformed
+        if (Registro.usuarioActual == null) {
+            JOptionPane.showMessageDialog(this, "No tienes una cuenta, reinicia el programa");
+        }else{
+            login.setVisible(true);
+            login.setInicio(this);
+            this.setVisible(false);
+        }
+    }//GEN-LAST:event_btnFinalizarSesionActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAñadirPlatillo;
+    private javax.swing.JButton btnFinalizarSesion;
     private javax.swing.JButton btnIr;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblBienvenido;
@@ -481,6 +558,9 @@ public class Inicio extends javax.swing.JFrame {
     public void setDatos(Datos datos) {
         this.datos = datos;
     }
-    
-    
+
+    public void setLogin(Login login) {
+        this.login = login;
+    }    
+
 }

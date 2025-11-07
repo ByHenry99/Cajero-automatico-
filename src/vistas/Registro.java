@@ -177,12 +177,12 @@ public class Registro extends javax.swing.JFrame {
         String password1 = new String(txtPassword1.getPassword());
         boolean permiso = true;
 
-        if (       txtNombre.getText().isBlank()
-                || txtDocumento.getText().isBlank()
-                || txtUsuario.getText().isBlank()
-                || txtTelefono.getText().isBlank()
-                || txtPassword.getPassword().toString().isBlank()
-                || txtPassword1.getPassword().toString().isBlank()) {
+        if (       txtNombre.getText().trim().isBlank()
+                || txtDocumento.getText().trim().isBlank()
+                || txtUsuario.getText().trim().isBlank()
+                || txtTelefono.getText().trim().isBlank()
+                || txtPassword.getPassword().toString().trim().isBlank()
+                || txtPassword1.getPassword().toString().trim().isBlank()) {
             
             permiso = false;
             JOptionPane.showMessageDialog(this, "Faltan campos por llenar");

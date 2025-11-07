@@ -14,6 +14,7 @@ public class Login extends javax.swing.JFrame {
         this.setLocationRelativeTo(this);
         txtUsuario.requestFocus();
         registro = new Registro();
+        inicio = new Inicio();
     }
 
     @SuppressWarnings("unchecked")
@@ -213,16 +214,19 @@ public class Login extends javax.swing.JFrame {
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
         String usuarioIngresado = txtUsuario.getText();
         String contraseñaIngresada = new String(txtPassword.getPassword());
-        
+
         boolean encontrado = false;
         for (Usuario i : Registro.registros) {
             if (i.getUsuario().equals(usuarioIngresado) && i.getPassword().equals(contraseñaIngresada)) {
                 JOptionPane.showMessageDialog(this, "Bienvenido, " + i.getNombre());
                 Registro.usuarioActual = i;
-                inicio = new Inicio();
+                txtUsuario.setText("");
+                txtPassword.setText("");
                 inicio.setVisible(true);
+                inicio.setLogin(this);
                 this.setVisible(false);
                 encontrado = true;
+                //this.dispose();
                 break;
             }
         }
@@ -232,7 +236,6 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     private void tempActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tempActionPerformed
-        inicio = new Inicio();
         inicio.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_tempActionPerformed

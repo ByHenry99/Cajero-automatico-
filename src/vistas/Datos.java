@@ -1,6 +1,7 @@
 package vistas;
 
 import java.awt.Color;
+import javax.swing.JOptionPane;
 import javax.swing.JToggleButton;
 import javax.swing.table.DefaultTableModel;
 import logica.Ingreso;
@@ -25,19 +26,46 @@ public class Datos extends javax.swing.JFrame {
        modelo.setColumnIdentifiers(encabezados);
        tblDatos.setModel(modelo);
     }
+    
     public void mode(JToggleButton source){
-        jPanel1.setBackground(Color.BLACK);
-        lblTitulo.setForeground(Color.WHITE);
-        btnBuscar.setBackground(Color.WHITE);
-        btnBuscar.setForeground(Color.BLACK);
-        btnEditar.setBackground(Color.WHITE);
-        btnEditar.setForeground(Color.BLACK);
-        btnActualizar.setBackground(Color.WHITE);
-        btnActualizar.setForeground(Color.BLACK);
-        btnEliminar.setBackground(Color.WHITE);
-        btnEliminar.setForeground(Color.BLACK);
-        tblDatos.setBackground(Color.BLACK);
-        tblDatos.setForeground(Color.WHITE);
+        if(source.isSelected()){
+            jPanel1.setBackground(Color.BLACK);
+            lblTitulo.setForeground(Color.WHITE);
+            btnBuscar.setBackground(Color.WHITE);
+            btnBuscar.setForeground(Color.BLACK);
+            btnEditar.setBackground(Color.WHITE);
+            btnEditar.setForeground(Color.BLACK);
+            btnActualizar.setBackground(Color.WHITE);
+            btnActualizar.setForeground(Color.BLACK);
+            btnEliminar.setBackground(Color.WHITE);
+            btnEliminar.setForeground(Color.BLACK);
+            tblDatos.setBackground(Color.BLACK);
+            tblDatos.setForeground(Color.WHITE);
+        }else{
+            jPanel1.setBackground(new Color(255,204,102));
+            lblTitulo.setForeground(Color.BLACK);
+            btnBuscar.setBackground(Color.BLACK);
+            btnBuscar.setForeground(Color.WHITE);
+            btnEditar.setBackground(Color.BLACK);
+            btnEditar.setForeground(Color.WHITE);
+            btnActualizar.setBackground(Color.BLACK);
+            btnActualizar.setForeground(Color.WHITE);
+            btnEliminar.setBackground(Color.BLACK);
+            btnEliminar.setForeground(Color.WHITE);
+            tblDatos.setBackground(Color.WHITE);
+            tblDatos.setForeground(Color.BLACK);
+        }
+        
+    }
+    
+    public int buscar(String platillo){
+        for (int i = 0; i < Formulario.registroPlatillos.size(); i++) {
+            if (platillo.equals(Formulario.registroPlatillos.get(i).getNombrePlatillo())) {
+                return i;
+            }
+        }
+        
+        return -1;
     }
     
     public void mostrar(){//mostrar la info guardad en la tabla 
@@ -84,13 +112,24 @@ public class Datos extends javax.swing.JFrame {
         btnEditar = new javax.swing.JButton();
         btnActualizar = new javax.swing.JButton();
         btnBuscar = new javax.swing.JButton();
-        btnRegresar = new javax.swing.JButton();
+        btnRefrescar = new javax.swing.JButton();
         lblLogo = new javax.swing.JLabel();
+        btnRegresar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowFocusListener(new java.awt.event.WindowFocusListener() {
+            public void windowGainedFocus(java.awt.event.WindowEvent evt) {
+                formWindowGainedFocus(evt);
+            }
+            public void windowLostFocus(java.awt.event.WindowEvent evt) {
+            }
+        });
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowActivated(java.awt.event.WindowEvent evt) {
                 formWindowActivated(evt);
+            }
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
             }
         });
 
@@ -120,13 +159,13 @@ public class Datos extends javax.swing.JFrame {
         btnEliminar.setFont(new java.awt.Font("Noto Sans", 1, 24)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setText("ELIMINAR");
-        jPanel1.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 560, -1, -1));
+        jPanel1.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 560, -1, -1));
 
         btnEditar.setBackground(new java.awt.Color(0, 0, 0));
         btnEditar.setFont(new java.awt.Font("Noto Sans", 1, 24)); // NOI18N
         btnEditar.setForeground(new java.awt.Color(255, 255, 255));
         btnEditar.setText("EDITAR");
-        jPanel1.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 560, -1, -1));
+        jPanel1.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 560, -1, -1));
 
         btnActualizar.setBackground(new java.awt.Color(0, 0, 0));
         btnActualizar.setFont(new java.awt.Font("Noto Sans", 1, 24)); // NOI18N
@@ -137,13 +176,32 @@ public class Datos extends javax.swing.JFrame {
                 btnActualizarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 560, -1, -1));
+        jPanel1.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 560, -1, -1));
 
         btnBuscar.setBackground(new java.awt.Color(0, 0, 0));
         btnBuscar.setFont(new java.awt.Font("Noto Sans", 1, 24)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setText("BUSCAR");
-        jPanel1.add(btnBuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 560, -1, -1));
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnBuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 560, -1, -1));
+
+        btnRefrescar.setBackground(new java.awt.Color(102, 102, 102));
+        btnRefrescar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        btnRefrescar.setForeground(new java.awt.Color(255, 255, 255));
+        btnRefrescar.setText("Refrescar tabla");
+        btnRefrescar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRefrescarActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnRefrescar, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, -1, -1));
+
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/LogoRedondo1.png"))); // NOI18N
+        jPanel1.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 20, -1, -1));
 
         btnRegresar.setBackground(new java.awt.Color(102, 102, 102));
         btnRegresar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -155,9 +213,6 @@ public class Datos extends javax.swing.JFrame {
             }
         });
         jPanel1.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
-
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/LogoRedondo1.png"))); // NOI18N
-        jPanel1.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 20, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -175,25 +230,73 @@ public class Datos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnRefrescarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefrescarActionPerformed
+        mostrar();
+        JOptionPane.showConfirmDialog(this, "La tabla se ha actualizado correctamente");
+    }//GEN-LAST:event_btnRefrescarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+
+    }//GEN-LAST:event_formWindowActivated
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        String platillo = JOptionPane.showInputDialog(this, "Ingrese el nombre del platillo", "Buscar pedido", JOptionPane.INFORMATION_MESSAGE);
+        
+        int pos =  buscar(platillo);
+        
+        Ingreso ingreso = Formulario.registroPlatillos.get(pos);
+        String textoEstado = "";
+                
+        if (ingreso.isEstado()) {
+            textoEstado = "Pagada";   // si es true
+        }else{
+            textoEstado = "Pendiente"; // si es false
+        }
+        
+        if (pos != -1) {
+            modelo.setRowCount(0);
+            modelo.addRow(new Object[]{
+                                        /*Nº mesa", "Responsable_Ini", "Responsable_Fin", "Estado",
+                                        "Platilo", "Precio", "Cantidad", "MetodoPago", "Subtotal"*/
+                                        Formulario.registroPlatillos.get(pos).getNumeroMesa(),
+                                        Formulario.registroPlatillos.get(pos).getResponsableInicial(),
+                                        Formulario.registroPlatillos.get(pos).getResponsableFinal(),
+                                        textoEstado,
+                                        Formulario.registroPlatillos.get(pos).getNombrePlatillo(),
+                                        Formulario.registroPlatillos.get(pos).getPrecioUnitario(),
+                                        Formulario.registroPlatillos.get(pos).getCantidad(),
+                                        Formulario.registroPlatillos.get(pos).getMetodoPago(),
+                                        Formulario.registroPlatillos.get(pos).getSubtotal()});
+        }else{
+            JOptionPane.showMessageDialog(this, "No se encontraron datos en la busqueda");
+        }
+        
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void formWindowGainedFocus(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowGainedFocus
+        // TODO add your handling code here:
+    }//GEN-LAST:event_formWindowGainedFocus
+
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
         inicio.setVisible(true);
         inicio.setDatos(this);
         this.setVisible(false);
     }//GEN-LAST:event_btnRegresarActionPerformed
 
-    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
-        
-    }//GEN-LAST:event_btnActualizarActionPerformed
-
-    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         mostrar();
-    }//GEN-LAST:event_formWindowActivated
+    }//GEN-LAST:event_formWindowOpened
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActualizar;
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnRefrescar;
     private javax.swing.JButton btnRegresar;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
