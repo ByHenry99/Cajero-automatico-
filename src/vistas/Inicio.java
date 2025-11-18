@@ -5,6 +5,7 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JToggleButton;
 import logica.Ingreso;
+import logica.Platillo;
 import logica.Usuario;
 
 public class Inicio extends javax.swing.JFrame {
@@ -12,7 +13,7 @@ public class Inicio extends javax.swing.JFrame {
     private Datos datos;
     private Login login;
     
-    static String precioEstatico; //LInea de prueba. Posiblemente sea modificada mas adelante
+    //static String precioEstatico; //LInea de prueba. Posiblemente sea modificada mas adelante
     static int numeroMesaEstatico;
     
     private Formulario[] formularios = new Formulario[18];  /* Creo un arreglo de la clase
@@ -32,7 +33,7 @@ public class Inicio extends javax.swing.JFrame {
          /*Esta linea agarra el numero del boton (el texto) y lo convierte en un entero (EL -1 es 
          para usarlo en el arreglo; los arreglos siempre empiezan en 0)*/
          
-         numeroMesaEstatico = indice; //Esto es para agarrar el numero de la messa y mostrarlo en Cobro
+         numeroMesaEstatico = indice + 1; //Esto es para agarrar el numero de la messa y mostrarlo en Cobro
          
         //Si la ventana para esa mesa no existe, la creamos
         if (formularios[indice] == null) {
@@ -475,25 +476,31 @@ public class Inicio extends javax.swing.JFrame {
     }//GEN-LAST:event_btnIrActionPerformed
 
     private void btnAñadirPlatilloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirPlatilloActionPerformed
-        String nombrePlatillo = JOptionPane.showInputDialog(this, "Ingrese el nombre del platillo", "Añadir platillo", JOptionPane.INFORMATION_MESSAGE);
+                                 
+        String nombrePlatillo = JOptionPane.showInputDialog(this, "Ingrese el nombre del platillo");
 
         if (nombrePlatillo == null || nombrePlatillo.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debes ingresar un nombre valido");
+            JOptionPane.showMessageDialog(this, "Debes ingresar un nombre válido");
             return;
-        }else{
-            Formulario.modeloNombre.addElement(nombrePlatillo);
-            
         }
-        
-        String precioString = JOptionPane.showInputDialog(this, "Ingrese el valor del platillo", "Precio del platillo", JOptionPane.INFORMATION_MESSAGE);
-        
+
+        String precioString = JOptionPane.showInputDialog(this, "Ingrese el precio del platillo");
+
         if (precioString == null || precioString.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debes ingresar una cantidad valida");
-        }else{
-            precioEstatico = precioString;
-            JOptionPane.showMessageDialog(this, "Platillo agregado con exito");
-            
+            JOptionPane.showMessageDialog(this, "Debes ingresar un precio válido");
+            return;
         }
+
+        double precio = Double.parseDouble(precioString);
+
+        // Crear el objeto Platillo
+        Platillo nuevo = new Platillo(nombrePlatillo, precio);
+
+        // Agregarlo al modelo global
+        Formulario.modeloNombre.addElement(nuevo);
+
+        JOptionPane.showMessageDialog(this, "Platillo agregado con éxito");
+
     }//GEN-LAST:event_btnAñadirPlatilloActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened

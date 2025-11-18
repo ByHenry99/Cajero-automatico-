@@ -5,14 +5,14 @@ import java.util.ArrayList;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 import logica.Ingreso;
+import logica.Platillo;
 
 public class Formulario extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Formulario.class.getName());
     
-    static DefaultComboBoxModel<String> modeloNombre = new DefaultComboBoxModel<>();
+    static DefaultComboBoxModel<Platillo> modeloNombre = new DefaultComboBoxModel<>();
     private Cajero cobrar;
     Datos datos = new Datos();
     private JButton botonMesa;
@@ -32,9 +32,7 @@ public class Formulario extends javax.swing.JFrame {
         initComponents();
         this.setLocationRelativeTo(this);
         txtCantidad.requestFocus();
-        cobrar = new Cajero();
         cbxNombrePlatillo.setModel(modeloNombre);
-        String[] encabezados = {"Platillo", "Cantidad", "Tipo_pago"};
         
     }
 
@@ -129,7 +127,7 @@ public class Formulario extends javax.swing.JFrame {
         lblCantidad1.setText("Cantidad");
         jPanel1.add(lblCantidad1, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 130, 80, -1));
 
-        cbxNombrePlatillo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {""}));
+        cbxNombrePlatillo.setModel(new javax.swing.DefaultComboBoxModel<>());
         jPanel1.add(cbxNombrePlatillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 100, 140, -1));
 
         lblNombrePlatillo.setBackground(new java.awt.Color(0, 0, 0));
@@ -165,10 +163,6 @@ public class Formulario extends javax.swing.JFrame {
         if (verificar()) {
             JOptionPane.showMessageDialog(this, "Por favor rellena todos los campos");
         }else{
-            responsableInicialEstatico = Registro.usuarioActual.getNombre();
-            nombrePlatilloEstatico = (String) cbxNombrePlatillo.getSelectedItem();
-            cantidadEstatico = txtCantidad.getText();
-            metodoPagoEstatico = (String) cbxMetodoPago.getSelectedItem();
             JOptionPane.showMessageDialog(this, "Se ha guardado el pedido exitosamente");
             home.setVisible(true);
             this.setVisible(false);
@@ -183,13 +177,16 @@ public class Formulario extends javax.swing.JFrame {
             if (responsableInicialEstatico == null) {
                 responsableInicialEstatico = Registro.usuarioActual.getNombre();
             }
-            nombrePlatilloEstatico = (String) cbxNombrePlatillo.getSelectedItem();
+            Platillo p = (Platillo) cbxNombrePlatillo.getSelectedItem();
+            nombrePlatilloEstatico = p.getNombre();
             cantidadEstatico = txtCantidad.getText();
             metodoPagoEstatico = (String) cbxMetodoPago.getSelectedItem();
             responsableFinalEstatico = Registro.usuarioActual.getNombre();
-            cobrar.setVisible(true);
-            cobrar.setForm(this);
-            this.setVisible(false);
+            cobrar = new Cajero();      // 👉 crear una NUEVA ventana SIEMPRE
+            cobrar.setForm(this);       // enviar referencia del formulario
+            cobrar.setDatos(datos);     // enviar datos si se necesita
+            cobrar.setVisible(true);    // abrir ventana
+            this.setVisible(false);     // ocultar formulario
         }
         
         
@@ -220,7 +217,7 @@ public class Formulario extends javax.swing.JFrame {
     private javax.swing.JButton btnCobrar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JComboBox<String> cbxMetodoPago;
-    private javax.swing.JComboBox<String> cbxNombrePlatillo;
+    private javax.swing.JComboBox<Platillo> cbxNombrePlatillo;
     private javax.swing.ButtonGroup grpEstado;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblCantidad1;
@@ -245,6 +242,11 @@ public class Formulario extends javax.swing.JFrame {
 
     public void setBtnCobrar(JButton btnCobrar) {
         this.btnCobrar = btnCobrar;
+    }
+
+    public JButton getBotonMesa() {
+        return botonMesa;
+         
     }
     
 }

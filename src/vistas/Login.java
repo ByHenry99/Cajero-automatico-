@@ -38,7 +38,6 @@ public class Login extends javax.swing.JFrame {
         btnAyuda = new javax.swing.JButton();
         panelDecorativo = new javax.swing.JPanel();
         imagen = new javax.swing.JLabel();
-        temp = new javax.swing.JButton();
         panelDecorativo2 = new javax.swing.JPanel();
         imagen1 = new javax.swing.JLabel();
 
@@ -147,14 +146,6 @@ public class Login extends javax.swing.JFrame {
         imagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/usuario.png"))); // NOI18N
         panelDecorativo.add(imagen, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 6, -1, -1));
 
-        temp.setText("Ver Inicio");
-        temp.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tempActionPerformed(evt);
-            }
-        });
-        panelDecorativo.add(temp, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 20, 130, 40));
-
         jPanel1.add(panelDecorativo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 600, 80));
 
         panelDecorativo2.setBackground(new java.awt.Color(102, 102, 102));
@@ -235,11 +226,6 @@ public class Login extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
-    private void tempActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tempActionPerformed
-        inicio.setVisible(true);
-        this.setVisible(false);
-    }//GEN-LAST:event_tempActionPerformed
-
     private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
 
     }//GEN-LAST:event_txtUsuarioActionPerformed
@@ -263,7 +249,6 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JLabel lblUsuario1;
     private javax.swing.JPanel panelDecorativo;
     private javax.swing.JPanel panelDecorativo2;
-    private javax.swing.JButton temp;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables

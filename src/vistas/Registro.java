@@ -52,8 +52,8 @@ public class Registro extends javax.swing.JFrame {
         lblConfirmarContraseña.setBackground(new java.awt.Color(0, 0, 0));
         lblConfirmarContraseña.setFont(new java.awt.Font("Lucida Sans", 1, 20)); // NOI18N
         lblConfirmarContraseña.setForeground(new java.awt.Color(255, 255, 255));
-        lblConfirmarContraseña.setText("Confirmar contraseña");
-        jPanel2.add(lblConfirmarContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 350, 230, 40));
+        lblConfirmarContraseña.setText(" Confirmar contraseña ");
+        jPanel2.add(lblConfirmarContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 340, 270, 40));
 
         lblNombre.setBackground(new java.awt.Color(0, 0, 0));
         lblNombre.setFont(new java.awt.Font("Lucida Sans", 1, 20)); // NOI18N
@@ -126,18 +126,19 @@ public class Registro extends javax.swing.JFrame {
                 btnRegresarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 530, 120, 40));
+        jPanel1.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 530, 120, 40));
 
         btnRegistrar.setBackground(new java.awt.Color(0, 0, 0));
         btnRegistrar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnRegistrar.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrar.setText("REGISTRAR");
+        btnRegistrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegistrarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 530, 130, 40));
+        jPanel1.add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 530, 130, 40));
 
         imagen.setForeground(new java.awt.Color(255, 255, 255));
         imagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/usuario.png"))); // NOI18N

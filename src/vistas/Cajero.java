@@ -1,10 +1,17 @@
 package vistas;
 
+import java.awt.Color;
+import javax.swing.JOptionPane;
+import logica.Ingreso;
+import logica.Platillo;
+
 public class Cajero extends javax.swing.JFrame {
     
     private Formulario form;
+    private Datos datos;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Cajero.class.getName());
+    
 
     public Cajero() {
         initComponents();
@@ -252,12 +259,22 @@ public class Cajero extends javax.swing.JFrame {
         btnFinalizarPedido.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnFinalizarPedido.setForeground(new java.awt.Color(255, 255, 255));
         btnFinalizarPedido.setText("Finalizar pedido");
+        btnFinalizarPedido.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFinalizarPedidoActionPerformed(evt);
+            }
+        });
         jPanel.add(btnFinalizarPedido, new org.netbeans.lib.awtextra.AbsoluteConstraints(238, 210, 180, -1));
 
         btnCancelarCobro.setBackground(new java.awt.Color(255, 0, 0));
         btnCancelarCobro.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnCancelarCobro.setForeground(new java.awt.Color(255, 255, 255));
         btnCancelarCobro.setText("Cancelar cobro");
+        btnCancelarCobro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelarCobroActionPerformed(evt);
+            }
+        });
         jPanel.add(btnCancelarCobro, new org.netbeans.lib.awtextra.AbsoluteConstraints(242, 250, 170, -1));
 
         txtPrecio.setForeground(new java.awt.Color(51, 51, 51));
@@ -315,25 +332,38 @@ public class Cajero extends javax.swing.JFrame {
     }//GEN-LAST:event_txtDineroRecibidoFocusLost
 
     private void txtDineroRecibidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDineroRecibidoActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_txtDineroRecibidoActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-       rdbEsperando.setSelected(true);
-       txtResponsableInicial.setText(Formulario.responsableInicialEstatico);
-       txtResponsableFInal.setText(Formulario.responsableFinalEstatico);
-       txtNumeroMesa.setText(Inicio.numeroMesaEstatico+"");
-       txtPrecio.setText(Inicio.precioEstatico);
-       txtNombrePedido.setText(Formulario.nombrePlatilloEstatico);
-       txtCantidad.setText(Formulario.cantidadEstatico);
-       txtMetodoPago.setText(Formulario.metodoPagoEstatico);
-       
-       double precio = Double.parseDouble(txtPrecio.getText());
-       double cantidad = Double.parseDouble(txtCantidad.getText());
+        rdbEsperando.setSelected(true);
+        txtResponsableInicial.setText(Formulario.responsableInicialEstatico);
+        txtResponsableFInal.setText(Formulario.responsableFinalEstatico);
+        txtNumeroMesa.setText(Inicio.numeroMesaEstatico+"");
         
-       double subtotal = precio * cantidad;
+        int n = Formulario.modeloNombre.getSize();        // número de elementos
+        String nombreBuscado = Formulario.nombrePlatilloEstatico;
         
-       txtSubtotal.setText(subtotal+"");
+        for (int i = 0; i < n; i++) {
+            Platillo p = Formulario.modeloNombre.getElementAt(i);
+            if (p.getNombre().equals(nombreBuscado)) {
+                txtNombrePedido.setText(p.getNombre());
+                txtPrecio.setText(String.valueOf(p.getPrecio()));
+                break;
+            }
+        }
+        
+        txtCantidad.setText(Formulario.cantidadEstatico);
+        txtMetodoPago.setText(Formulario.metodoPagoEstatico);
+
+
+        double precio = Double.parseDouble(txtPrecio.getText());
+        double cantidad = Double.parseDouble(txtCantidad.getText());
+        double subtotal = precio * cantidad;
+
+
+        txtSubtotal.setText(subtotal+"");
+
     }//GEN-LAST:event_formWindowOpened
 
     private void txtDevolucionFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDevolucionFocusGained
@@ -351,6 +381,50 @@ public class Cajero extends javax.swing.JFrame {
     private void btnCalcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalcularActionPerformed
         calcularDevolucion();
     }//GEN-LAST:event_btnCalcularActionPerformed
+
+    private void btnFinalizarPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFinalizarPedidoActionPerformed
+        String numeroMesa = txtNumeroMesa.getText();
+        String responsableInicial = txtResponsableInicial.getText();
+        String responsableFinal = txtResponsableFInal.getText();
+        boolean estado = true;
+        String nombrePlatillo = txtNombrePedido.getText();
+        double precioUnitario = Double.parseDouble(txtPrecio.getText());
+        float cantidad = Float.parseFloat(txtCantidad.getText());
+        String metodoPago = txtMetodoPago.getText();
+        double subtotal = Double.parseDouble(txtSubtotal.getText());
+
+        Ingreso nuevoIngreso = new Ingreso(numeroMesa, responsableInicial, responsableFinal, 
+                                           estado, nombrePlatillo, precioUnitario, 
+                                           cantidad, metodoPago, subtotal);
+
+        Formulario.registroPlatillos.add(nuevoIngreso);
+
+        if (datos != null) {
+            datos.mostrar();
+        }
+
+        if (form != null && form.getBotonMesa() != null) {
+            form.getBotonMesa().setBackground(Color.LIGHT_GRAY);
+            form.getBotonMesa().setForeground(Color.BLACK);
+
+        }
+
+        if (form != null) {
+            form.dispose();
+        }
+
+        JOptionPane.showMessageDialog(this, "Pedido registrado exitosamente");
+        this.dispose();
+    }//GEN-LAST:event_btnFinalizarPedidoActionPerformed
+
+    private void btnCancelarCobroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarCobroActionPerformed
+        int op = JOptionPane.showConfirmDialog(this, "¿Estas seguro de que deseas cancelar el cobro?",
+            "Cancelar cobro", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+        if (op == JOptionPane.YES_OPTION){
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnCancelarCobroActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCalcular;
@@ -389,5 +463,9 @@ public class Cajero extends javax.swing.JFrame {
 
     public void setForm(Formulario form) {
         this.form = form;
+    }
+
+    void setDatos(Datos datos) {
+        this.datos = datos;
     }
 }
